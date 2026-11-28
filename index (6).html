@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceMate India – Voice help in English, Tamil and Hindi</title>
+<meta name="description" content="Voice assistant for electricity, health, government and farming information in English, Tamil and Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2545;--navy2:#13396b;--btn:#0a7f8a;--btnh:#086a74;--acc:#0a7f8a;--soft:#e4f3f4;--bg:#f4f7fb;--card:#fff;--tx:#10213a;--mut:#546580;--bd:#dbe4ee;--err:#b42318;--sh:0 1px 2px rgba(11,37,69,.06),0 8px 24px rgba(11,37,69,.05)}
+[data-theme=dark]{--acc:#4fd1c5;--soft:#12304a;--bg:#07111f;--card:#0e1f36;--tx:#e8f0fa;--mut:#9fb2ca;--bd:#1d3453;--err:#ff8a80;--sh:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 calc(17px*var(--fs,1))/1.6 Inter,"Noto Sans Tamil","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+button,select,input{font:inherit}
+button{cursor:pointer;border-radius:12px;border:1px solid var(--bd);padding:10px 16px;background:var(--card);color:var(--tx);min-height:46px;transition:background .15s,border-color .15s,transform .1s}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+svg{display:block}
+a{color:var(--acc);font-weight:600}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff1a}
+.hin{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;margin-right:auto}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#14b8a6,#0a7f8a);display:grid;place-items:center}
+.brand b{color:#5eead4;font-weight:700}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:transparent;color:#cfe0f3;border:0;border-radius:10px;padding:8px 14px;min-height:42px;white-space:nowrap;font-weight:500}
+nav button:hover{background:#ffffff14}
+nav button.on{background:#ffffff1f;color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 #5eead4}
+.tools{display:flex;gap:8px}
+.tools select,.tools button{background:#ffffff12;color:#fff;border:1px solid #ffffff30;min-height:42px;padding:8px 12px}
+.tools select option{color:#000}
+#fsb sup{font-size:.7em}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 8px}
+.page{display:none}.page.on{display:block}
+h1,h2,h3{letter-spacing:-.015em;line-height:1.25}
+h2{font-size:1.5rem;margin:36px 0 14px}.page>h2:first-child{margin-top:4px}
+.hero{background:radial-gradient(900px 300px at 90% -20%,#14b8a655,transparent),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:clamp(28px,6vw,56px)}
+.hero h1{margin:0 0 12px;font-size:clamp(1.9rem,5vw,3rem);max-width:20ch}
+.hero p{margin:0 0 24px;max-width:56ch;color:#d3e3f5;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.big{background:var(--btn);color:#fff;border:0;font-weight:600;padding:14px 26px;font-size:1.05rem}.big:hover{background:var(--btnh)}
+.ghost{background:transparent;color:#fff;border:1px solid #ffffff55;padding:14px 22px}.ghost:hover{background:#ffffff14}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;padding-top:20px;border-top:1px solid #ffffff2b;color:#bcd2ea;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.grid>div,.line{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:var(--sh)}
+.grid h3{margin:12px 0 10px;font-size:1.1rem}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.chip{border-color:var(--bd);color:var(--tx);background:var(--card);padding:8px 14px;min-height:42px;font-size:.95rem}
+.chips button:hover,.chip:hover{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+.chatbox{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);overflow:hidden}
+.chead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--bd)}
+.chead span{margin-left:auto;font-size:.85rem;color:var(--acc);background:var(--soft);padding:3px 12px;border-radius:99px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e}
+#chat{height:min(50vh,460px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px}
+.m{max-width:min(85%,560px);padding:11px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m small{display:block;opacity:.65;font-size:.72rem;margin-top:4px}
+.u{align-self:flex-end;background:var(--btn);color:#fff;border-bottom-right-radius:6px}
+.a{align-self:flex-start;background:var(--bg);border:1px solid var(--bd);border-bottom-left-radius:6px}
+.dots span{display:inline-block;width:8px;height:8px;margin:0 2px;border-radius:50%;background:var(--acc);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+.foot{padding:12px 18px 18px;border-top:1px solid var(--bd);background:var(--bg)}
+#status{min-height:1.6em;color:var(--mut);font-size:.92rem;margin-bottom:4px}#status.err{color:var(--err);font-weight:600}
+#sugg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.bar{display:flex;gap:10px;align-items:center}
+#txt{flex:1;min-width:0;padding:14px 18px;border-radius:99px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+#txt:focus{border-color:var(--acc);outline:0}
+.bar .big{border-radius:99px;padding:14px 22px}
+.mic{width:60px;height:60px;flex:none;border-radius:50%;background:var(--btn);color:#fff;border:0;padding:0;display:grid;place-items:center}
+.mic:hover{background:var(--btnh)}
+.mic.live{background:#d92d20;animation:p 1.3s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 #d92d2088}100%{box-shadow:0 0 0 18px #d92d2000}}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bar2 button{min-height:40px;padding:6px 14px;font-size:.9rem;color:var(--mut)}
+.lead{font-size:1.1rem;max-width:68ch;color:var(--mut)}
+.note{margin-top:24px;padding:14px 18px;border-left:4px solid var(--acc);background:var(--soft);border-radius:8px;max-width:72ch}
+.line{display:flex;flex-direction:column;text-decoration:none;color:var(--tx);padding:16px 20px}
+.line b{font-size:1.5rem;color:var(--acc)}.line span{color:var(--mut);font-weight:400}
+.line:hover{border-color:var(--acc)}
+.srcs{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer{max-width:1040px;margin:32px auto 0;padding:22px 16px 32px;border-top:1px solid var(--bd);color:var(--mut);font-size:.9rem}
+@media(max-width:720px){.brand{width:100%}.tools{margin-left:auto}nav{order:3;width:100%}.bar .big{display:none}.m{max-width:92%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hero{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:center;overflow:hidden}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px #0007)}
+.split{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:center}
+.art2 svg{width:100%;height:auto;filter:drop-shadow(0 14px 24px #0b254533)}
+.grid>div{overflow:hidden}
+.scene{margin:-20px -20px 16px;height:128px;border-bottom:1px solid var(--bd)}.scene svg{width:100%;height:100%}
+.grid>div:has(.scene) h3{margin-top:0}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.art,.art2{display:none}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip"></a>
+<header><div class="hin">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span><span>VoiceMate <b>India</b></span></div>
+  <nav id="nav" aria-label="Main">
+    <button data-p="home" data-i="home"></button><button data-p="assist" data-i="assist"></button>
+    <button data-p="services" data-i="services"></button><button data-p="about" data-i="about"></button><button data-p="contact" data-i="contact"></button>
+  </nav>
+  <div class="tools">
+    <select id="lang" aria-label="Language"><option value="0">English</option><option value="1">தமிழ்</option><option value="2">हिन्दी</option></select>
+    <button id="fsb" aria-label="Text size">A<sup>+</sup></button>
+    <button id="theme" aria-label="Dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+  <section id="home" class="page">
+    <div class="hero">
+      <div class="htxt"><h1 data-i="h1"></h1><p data-i="h2"></p>
+      <div class="cta"><button class="big" data-go="assist" data-i="start"></button><button class="ghost" data-go="services" data-i="browse"></button></div>
+      <div class="stats"><span data-i="st1"></span><span data-i="st2"></span><span data-i="st3"></span></div></div>
+      <div class="art" id="art" aria-hidden="true"></div>
+    </div>
+    <h2 data-i="how"></h2><div class="grid" id="how"></div>
+    <h2 data-i="services"></h2><div class="grid" id="homeCards"></div>
+  </section>
+  <section id="assist" class="page">
+    <div class="chatbox">
+      <div class="chead"><span class="dot"></span><strong data-i="assist"></strong><span id="langname"></span></div>
+      <div id="chat" role="log" aria-live="polite"></div>
+      <div class="foot">
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="sugg"></div>
+        <div class="bar">
+          <button id="mic" class="mic" aria-label="Microphone" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+          <input id="txt" type="text" autocomplete="off" aria-label="Message">
+          <button id="send" class="big" data-i="send"></button>
+        </div>
+        <div class="bar2"><button id="repeat" data-i="repeat"></button><button id="stop" data-i="stop"></button><button id="clear" data-i="clear"></button></div>
+      </div>
+    </div>
+  </section>
+  <section id="services" class="page"><h2 data-i="services"></h2><div class="grid" id="svc"></div></section>
+  <section id="about" class="page">
+    <h2 data-i="about"></h2><div class="split"><p class="lead" data-i="aboutT"></p><div class="art2" id="art2" aria-hidden="true"></div></div>
+    <div class="grid" id="feat"></div><p class="note" data-i="note"></p>
+  </section>
+  <section id="contact" class="page">
+    <h2 data-i="contact"></h2><p class="lead" data-i="contactT"></p>
+    <div class="grid lines" id="lines"></div>
+    <h2 data-i="src"></h2><div class="srcs" id="srcs"></div>
+  </section>
+</main>
+<footer data-i="foot"></footer>
+<script>
+/* VoiceMate India – frontend. Language index: 0 = English, 1 = Tamil, 2 = Hindi */
+const LOC = ['en-IN', 'ta-IN', 'hi-IN'];
+let li = +(localStorage.vmLang || 0), rec = null, listening = false, last = '';
+const $ = id => document.getElementById(id);
+const S = p => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON = { c1: S('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'), c2: S('<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'), c3: S('<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7"/>'), c4: S('<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5-6"/>') };
+const SCENE = {
+  c1: `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="140" fill="#12396b"/><circle cx="262" cy="34" r="46" fill="#1d5a9a"/><rect y="124" width="320" height="16" fill="#0b2545"/><g stroke="#cfe3f7" fill="none" stroke-width="3" stroke-linecap="round"><path d="M64 124 L80 40 L96 124 M70 96h20 M73 76h14 M80 40V18 M58 40h44 M60 58h40"/><path d="M224 124 L240 40 L256 124 M230 96h20 M233 76h14 M240 40V18 M218 40h44 M220 58h40"/><path d="M58 40 Q150 76 218 40 M60 58 Q150 92 220 58" stroke-width="2"/></g><polygon points="158 14 138 60 156 60 148 104 182 52 162 52 170 14" fill="#fbbf24"/></svg>`,
+  c2: `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="140" fill="#0a7f8a"/><circle cx="50" cy="30" r="60" fill="#0e97a3"/><circle cx="290" cy="130" r="70" fill="#086a74"/><polyline points="0,108 96,108 116,78 140,128 164,56 190,118 208,108 320,108" fill="none" stroke="#5eead4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="142" y="22" width="36" height="86" rx="9" fill="#fff"/><rect x="117" y="47" width="86" height="36" rx="9" fill="#fff"/></svg>`,
+  c3: `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="140" fill="#13396b"/><circle cx="70" cy="120" r="70" fill="#1b4b86"/><polygon points="100,56 158,24 216,56" fill="#e2edf8"/><g fill="#fff"><rect x="112" y="60" width="14" height="48" rx="2"/><rect x="138" y="60" width="14" height="48" rx="2"/><rect x="164" y="60" width="14" height="48" rx="2"/><rect x="190" y="60" width="14" height="48" rx="2"/></g><rect x="94" y="108" width="128" height="9" fill="#cfe0f2"/><rect x="84" y="117" width="148" height="9" fill="#b6cde5"/><line x1="262" y1="20" x2="262" y2="118" stroke="#cfe0f2" stroke-width="3"/><rect x="262" y="22" width="40" height="10" fill="#ff9933"/><rect x="262" y="32" width="40" height="10" fill="#fff"/><rect x="262" y="42" width="40" height="10" fill="#138808"/><circle cx="282" cy="37" r="3.5" fill="none" stroke="#1d4ed8" stroke-width="1.5"/></svg>`,
+  c4: `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="140" fill="#bfe6f2"/><circle cx="252" cy="36" r="22" fill="#fbbf24"/><path d="M0 96 Q80 58 160 92 T320 78 V140 H0Z" fill="#38a874"/><path d="M0 118 Q100 88 200 112 T320 102 V140 H0Z" fill="#1f7a52"/><g stroke="#166a45" stroke-width="3" stroke-linecap="round"><path d="M10 140 L96 112 M60 140 L128 114 M116 140 L160 116 M180 140 L186 116 M240 140 L214 114 M290 140 L240 112"/></g><g fill="#fde047"><circle cx="40" cy="104" r="4"/><circle cx="92" cy="98" r="4"/><circle cx="150" cy="104" r="4"/><circle cx="214" cy="100" r="4"/><circle cx="276" cy="94" r="4"/></g></svg>`
+};
+const PHONE = `<svg viewBox="-10 0 280 380" role="img" aria-label="VoiceMate chat on a phone"><rect x="30" y="10" width="200" height="360" rx="30" fill="#102a4c" stroke="#5eead4" stroke-width="3"/><rect x="42" y="24" width="176" height="332" rx="22" fill="#f4f7fb"/><path d="M42 46a22 22 0 0 1 22-22h132a22 22 0 0 1 22 22v22H42z" fill="#0a7f8a"/><circle cx="62" cy="46" r="6" fill="#5eead4"/><rect x="76" y="41" width="70" height="10" rx="5" fill="#ffffffcc"/><rect x="100" y="88" width="108" height="30" rx="15" fill="#0a7f8a"/><rect x="116" y="100" width="76" height="6" rx="3" fill="#fff"/><rect x="56" y="128" width="132" height="62" rx="15" fill="#fff" stroke="#dbe4ee"/><rect x="70" y="142" width="104" height="6" rx="3" fill="#cbd5e1"/><rect x="70" y="156" width="84" height="6" rx="3" fill="#cbd5e1"/><rect x="70" y="170" width="60" height="6" rx="3" fill="#cbd5e1"/><rect x="120" y="202" width="88" height="28" rx="14" fill="#0a7f8a"/><rect x="134" y="213" width="60" height="6" rx="3" fill="#fff"/><g fill="#0a7f8a"><rect x="58" y="292" width="6" height="16" rx="3"/><rect x="70" y="284" width="6" height="32" rx="3"/><rect x="82" y="276" width="6" height="48" rx="3"/><rect x="172" y="276" width="6" height="48" rx="3"/><rect x="184" y="284" width="6" height="32" rx="3"/><rect x="196" y="292" width="6" height="16" rx="3"/></g><circle cx="130" cy="300" r="52" fill="none" stroke="#0a7f8a" stroke-opacity=".18" stroke-width="3"/><circle cx="130" cy="300" r="42" fill="none" stroke="#0a7f8a" stroke-opacity=".35" stroke-width="3"/><circle cx="130" cy="300" r="32" fill="#0a7f8a"/><g transform="translate(112 282) scale(1.5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></g><circle cx="18" cy="92" r="23" fill="#fbbf24"/><g transform="translate(6 80)" fill="none" stroke="#0b2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></g><circle cx="246" cy="150" r="23" fill="#5eead4"/><g transform="translate(234 138)" fill="none" stroke="#0b2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></g><circle cx="16" cy="232" r="23" fill="#ffffff"/><g transform="translate(4 220)" fill="none" stroke="#0b2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-7 10 7"/></g><circle cx="246" cy="300" r="23" fill="#86efac"/><g transform="translate(234 288)" fill="none" stroke="#0b2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5-6"/></g></svg>`;
+const HOWI = [S('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),S('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),S('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>')];
+const SRC = ['uidai.gov.in','incometax.gov.in','voters.eci.gov.in','pmjay.gov.in','esanjeevani.mohfw.gov.in','pmkisan.gov.in','mausam.imd.gov.in','soilhealth.dac.gov.in','myscheme.gov.in'];
+
+
+const U = {
+  home: ['Home', 'முகப்பு', 'होम'], assist: ['Voice Assistant', 'குரல் உதவியாளர்', 'वॉइस असिस्टेंट'],
+  services: ['Services', 'சேவைகள்', 'सेवाएं'], about: ['About Us', 'எங்களை பற்றி', 'हमारे बारे में'],
+  contact: ['Contact', 'தொடர்பு', 'संपर्क'],
+  h1: ['Ask in your language. Get answers by voice.', 'உங்கள் மொழியில் கேளுங்கள். குரலில் பதில் பெறுங்கள்.', 'अपनी भाषा में पूछें। आवाज़ में जवाब पाएं।'],
+  h2: ['Electricity, health, government and farming help in English, Tamil and Hindi.', 'மின்சாரம், சுகாதாரம், அரசு, விவசாயம் பற்றிய உதவி — ஆங்கிலம், தமிழ், இந்தி.', 'बिजली, स्वास्थ्य, सरकारी सेवा और खेती की मदद — अंग्रेज़ी, तमिल, हिन्दी में।'],
+  start: ['Start talking', 'பேச தொடங்கு', 'बोलना शुरू करें'], send: ['Send', 'அனுப்பு', 'भेजें'],
+  repeat: ['🔁 Repeat', '🔁 மீண்டும்', '🔁 दोहराएं'], stop: ['⏹ Stop audio', '⏹ நிறுத்து', '⏹ आवाज़ रोकें'],
+  clear: ['🗑 Clear chat', '🗑 அழி', '🗑 चैट साफ़ करें'],
+  ph: ['Type or tap the microphone', 'தட்டச்சு செய்யுங்கள் அல்லது மைக்கை தொடுங்கள்', 'लिखें या माइक दबाएं'],
+  hello: ['Hello! Tap the microphone and ask about electricity, health, government services or farming.', 'வணக்கம்! மைக்கை தொட்டு மின்சாரம், சுகாதாரம், அரசு சேவை அல்லது விவசாயம் பற்றி கேளுங்கள்.', 'नमस्ते! माइक दबाएं और बिजली, स्वास्थ्य, सरकारी सेवा या खेती के बारे में पूछें।'],
+  fb: ['I did not understand. Try: electricity bill, emergency, Aadhaar, or PM-KISAN.', 'புரியவில்லை. மின் கட்டணம், அவசரம், ஆதார், அல்லது பிஎம் கிசான் என்று கேளுங்கள்.', 'समझ नहीं आया। बिजली बिल, आपातकाल, आधार या पीएम किसान पूछें।'],
+  listening: ['Listening… speak now', 'கேட்கிறேன்… பேசுங்கள்', 'सुन रहा हूं… बोलिए'],
+  nosr: ['Voice input is not supported in this browser. Use Chrome or Edge, or type your question.', 'இந்த உலாவியில் குரல் உள்ளீடு இல்லை. Chrome அல்லது Edge பயன்படுத்தவும், அல்லது தட்டச்சு செய்யவும்.', 'इस ब्राउज़र में आवाज़ इनपुट नहीं है। Chrome या Edge इस्तेमाल करें, या लिखकर पूछें।'],
+  denied: ['Microphone access is blocked. Allow the microphone in the browser address bar and try again.', 'மைக் அனுமதி மறுக்கப்பட்டது. உலாவி முகவரி பட்டியில் அனுமதித்து மீண்டும் முயலவும்.', 'माइक की अनुमति बंद है। ब्राउज़र के एड्रेस बार में अनुमति दें और फिर कोशिश करें।'],
+  nospeech: ['No speech heard. Tap the microphone and try again.', 'குரல் கேட்கவில்லை. மைக்கை தொட்டு மீண்டும் முயலவும்.', 'आवाज़ नहीं सुनाई दी। माइक दबाकर फिर कोशिश करें।'],
+  nomic: ['No microphone found on this device.', 'மைக்ரோஃபோன் கிடைக்கவில்லை.', 'इस डिवाइस पर माइक नहीं मिला।'],
+  net: ['Speech recognition needs an internet connection. Check it and try again.', 'குரல் அறிதலுக்கு இணையம் தேவை. சரிபார்த்து முயலவும்.', 'आवाज़ पहचान के लिए इंटरनेट चाहिए। जांचकर फिर कोशिश करें।'],
+  insecure: ['The microphone works only on HTTPS or localhost.', 'மைக் HTTPS அல்லது localhost இல் மட்டுமே இயங்கும்.', 'माइक केवल HTTPS या localhost पर काम करता है।'],
+  novoice: ['Note: no voice for this language is installed on your device, so audio may not play.', 'குறிப்பு: இந்த மொழிக்கு குரல் இல்லை, ஒலி வராமல் போகலாம்.', 'ध्यान दें: इस भाषा की आवाज़ इंस्टॉल नहीं है, ऑडियो नहीं चल सकता।'],
+  aboutT: ['VoiceMate India helps citizens, including elderly and first-time smartphone users, find essential information by voice or text in English, Tamil and Hindi.', 'VoiceMate India முதியவர்கள், முதல் முறை ஸ்மார்ட்போன் பயனர்கள் உட்பட அனைவரும் ஆங்கிலம், தமிழ், இந்தியில் குரல் அல்லது எழுத்தில் தகவல் பெற உதவுகிறது.', 'VoiceMate India बुज़ुर्गों और पहली बार स्मार्टफोन चलाने वालों सहित सभी को अंग्रेज़ी, तमिल और हिन्दी में आवाज़ या टेक्स्ट से ज़रूरी जानकारी देता है।'],
+  note: ['Answers are general guidance from official sources and are not legal or medical advice. Always confirm on the official website or helpline.', 'பதில்கள் அதிகாரப்பூர்வ ஆதாரங்களின் பொது வழிகாட்டல்; மருத்துவ/சட்ட ஆலோசனை அல்ல. அதிகாரப்பூர்வ இணையதளம் அல்லது உதவி எண்ணில் உறுதிப்படுத்தவும்.', 'जवाब आधिकारिक स्रोतों पर आधारित सामान्य जानकारी हैं, चिकित्सा/कानूनी सलाह नहीं। आधिकारिक वेबसाइट या हेल्पलाइन पर पुष्टि करें।'],
+  contactT: ['Official national helplines:', 'அதிகாரப்பூர்வ தேசிய உதவி எண்கள்:', 'आधिकारिक राष्ट्रीय हेल्पलाइन:'],
+  foot: ['VoiceMate India – hackathon prototype. Information is guidance only.', 'VoiceMate India – ஹேக்கத்தான் முன்மாதிரி.', 'VoiceMate India – हैकथॉन प्रोटोटाइप।'],
+  c1: ['⚡ Electricity', '⚡ மின்சாரம்', '⚡ बिजली'], c2: ['🏥 Healthcare', '🏥 சுகாதாரம்', '🏥 स्वास्थ्य'],
+  c3: ['🏛️ Government', '🏛️ அரசு சேவைகள்', '🏛️ सरकारी सेवाएं'], c4: ['🌾 Agriculture', '🌾 விவசாயம்', '🌾 कृषि']
+};
+const CATS = [['c1', ['e1', 'e2']], ['c2', ['h1', 'h2', 'h3']], ['c3', ['g1', 'g2', 'g3', 'g4']], ['c4', ['a1', 'a2', 'a3', 'a4']]];
+
+/* k = keywords (checked in order), n = topic name, r = answer. Only official sites and helplines are used. */
+const I = [
+ { id: 'e2', k: ['outage', 'power cut', 'complaint', 'कटौती', 'शिकायत', 'மின்தடை', 'புகார்'],
+   n: ['Power cut & complaints', 'மின்தடை & புகார்', 'बिजली कटौती व शिकायत'],
+   r: ['For a power cut or complaint, call the helpline printed on your electricity bill or visit your local electricity office. If wires have fallen, stay away and call 112.',
+       'மின்தடை அல்லது புகாருக்கு, மின் கட்டண ரசீதில் உள்ள உதவி எண்ணை அழைக்கவும் அல்லது உள்ளூர் மின் அலுவலகம் செல்லவும். கம்பி அறுந்து விழுந்தால் அருகில் செல்ல வேண்டாம்; 112 ஐ அழைக்கவும்.',
+       'बिजली कटौती या शिकायत के लिए बिल पर छपे हेल्पलाइन नंबर पर कॉल करें या स्थानीय बिजली कार्यालय जाएं। तार गिरा हो तो दूर रहें और 112 पर कॉल करें।'] },
+ { id: 'e1', k: ['electric', 'bill', 'बिजली', 'बिल', 'மின்', 'கட்டண'],
+   n: ['Electricity bill', 'மின் கட்டணம்', 'बिजली बिल'],
+   r: ['Check and pay your bill on your state electricity board’s official website or app. Keep your consumer number from an old bill ready, and never share OTPs.',
+       'உங்கள் மாநில மின்வாரியத்தின் அதிகாரப்பூர்வ இணையதளம் அல்லது செயலியில் கட்டணத்தை பார்த்து செலுத்தவும். பழைய ரசீதில் உள்ள மின் இணைப்பு எண்ணை தயாராக வைக்கவும். OTP ஐ யாரிடமும் பகிர வேண்டாம்.',
+       'अपने राज्य बिजली बोर्ड की आधिकारिक वेबसाइट या ऐप पर बिल देखें और भरें। पुराने बिल का उपभोक्ता नंबर तैयार रखें और OTP किसी से साझा न करें।'] },
+ { id: 'h2', k: ['hospital', 'emergency', 'ambulance', 'अस्पताल', 'आपात', 'इमरजेंसी', 'ஆம்புலன்ஸ்', 'மருத்துவமனை', 'அவசர'],
+   n: ['Hospital & emergency', 'மருத்துவமனை & அவசரம்', 'अस्पताल व आपातकाल'],
+   r: ['In an emergency call 112, or 108 for an ambulance (most states). Go to the nearest government hospital or primary health centre.',
+       'அவசரத்தில் 112 ஐ அழைக்கவும்; ஆம்புலன்சுக்கு 108 (பெரும்பாலான மாநிலங்களில்). அருகிலுள்ள அரசு மருத்துவமனை அல்லது ஆரம்ப சுகாதார நிலையத்திற்கு செல்லவும்.',
+       'आपातकाल में 112 पर कॉल करें, एम्बुलेंस के लिए 108 (अधिकांश राज्यों में)। नज़दीकी सरकारी अस्पताल या प्राथमिक स्वास्थ्य केंद्र जाएं।'] },
+ { id: 'h3', k: ['ayushman', 'insurance', 'आयुष्मान', 'ஆயுஷ்மான்', 'காப்பீடு'],
+   n: ['Health schemes', 'சுகாதார திட்டங்கள்', 'स्वास्थ्य योजनाएं'],
+   r: ['Ayushman Bharat PM-JAY gives eligible families health cover up to ₹5 lakh a year. Helpline 14555. Check eligibility at pmjay.gov.in.',
+       'ஆயுஷ்மான் பாரத் PM-JAY தகுதியுள்ள குடும்பங்களுக்கு ஆண்டுக்கு ₹5 லட்சம் வரை மருத்துவ காப்பீடு தருகிறது. உதவி எண் 14555. தகுதியை pmjay.gov.in இல் பார்க்கவும்.',
+       'आयुष्मान भारत PM-JAY पात्र परिवारों को प्रति वर्ष ₹5 लाख तक का स्वास्थ्य कवर देती है। हेल्पलाइन 14555। पात्रता pmjay.gov.in पर देखें।'] },
+ { id: 'h1', k: ['health', 'fever', 'doctor', 'cough', 'स्वास्थ्य', 'बुखार', 'डॉक्टर', 'காய்ச்சல்', 'மருத்துவ', 'சுகாதார'],
+   n: ['Basic health tips', 'அடிப்படை உடல்நலம்', 'बुनियादी स्वास्थ्य'],
+   r: ['For fever or cough: rest, drink water, and see a doctor if it lasts more than 2–3 days or is severe. Free online doctor consultation: esanjeevani.mohfw.gov.in. I cannot diagnose.',
+       'காய்ச்சல், இருமலுக்கு ஓய்வு எடுத்து நிறைய நீர் குடிக்கவும்; 2–3 நாட்களுக்கு மேல் அல்லது தீவிரமாக இருந்தால் மருத்துவரை பார்க்கவும். இலவச ஆன்லைன் ஆலோசனை: esanjeevani.mohfw.gov.in. நான் நோய் கண்டறிய முடியாது.',
+       'बुखार या खांसी में आराम करें, पानी पिएं, और 2–3 दिन से ज़्यादा या गंभीर होने पर डॉक्टर को दिखाएं। मुफ़्त ऑनलाइन परामर्श: esanjeevani.mohfw.gov.in। मैं निदान नहीं कर सकता।'] },
+ { id: 'g1', k: ['aadhaar', 'aadhar', 'आधार', 'ஆதார்'],
+   n: ['Aadhaar', 'ஆதார்', 'आधार'],
+   r: ['Download e-Aadhaar or update details at uidai.gov.in. UIDAI helpline: 1947. Do not pay agents extra for official services.',
+       'e-ஆதார் பதிவிறக்கம் அல்லது விவரங்கள் திருத்தம் uidai.gov.in இல். UIDAI உதவி எண்: 1947. அதிகாரப்பூர்வ சேவைகளுக்கு முகவர்களுக்கு கூடுதல் பணம் தர வேண்டாம்.',
+       'e-आधार डाउनलोड या विवरण अपडेट uidai.gov.in पर करें। UIDAI हेल्पलाइन: 1947। सरकारी सेवाओं के लिए एजेंटों को अतिरिक्त पैसे न दें।'] },
+ { id: 'g2', k: ['pan', 'पैन', 'பான்'],
+   n: ['PAN card', 'பான் அட்டை', 'पैन कार्ड'],
+   r: ['Apply for PAN at incometax.gov.in (instant e-PAN is available with Aadhaar) or through the official NSDL portal.',
+       'பான் அட்டைக்கு incometax.gov.in இல் விண்ணப்பிக்கவும் (ஆதார் மூலம் உடனடி e-PAN கிடைக்கும்) அல்லது அதிகாரப்பூர்வ NSDL தளம் மூலம்.',
+       'पैन के लिए incometax.gov.in पर आवेदन करें (आधार से तुरंत e-PAN मिलता है) या आधिकारिक NSDL पोर्टल से।'] },
+ { id: 'g3', k: ['voter', 'election', 'वोटर', 'मतदाता', 'வாக்காளர்', 'தேர்தல்'],
+   n: ['Voter ID', 'வாக்காளர் அடையாள அட்டை', 'वोटर आईडी'],
+   r: ['Register or correct your voter details at voters.eci.gov.in or the Voters Helpline app. Helpline: 1950. New voters use Form 6.',
+       'வாக்காளர் பதிவு அல்லது திருத்தம் voters.eci.gov.in அல்லது Voters Helpline செயலியில். உதவி எண்: 1950. புதிய வாக்காளர்கள் படிவம் 6 பயன்படுத்தவும்.',
+       'वोटर पंजीकरण या सुधार voters.eci.gov.in या Voters Helpline ऐप पर करें। हेल्पलाइन: 1950। नए मतदाता फ़ॉर्म 6 भरें।'] },
+ { id: 'a1', k: ['weather', 'rain', 'मौसम', 'बारिश', 'வானிலை', 'மழை'],
+   n: ['Weather', 'வானிலை', 'मौसम'],
+   r: ['See official forecasts at mausam.imd.gov.in or the IMD Meghdoot app, which gives farm weather advice.',
+       'அதிகாரப்பூர்வ முன்னறிவிப்பு mausam.imd.gov.in அல்லது IMD மேகதூத் செயலியில் கிடைக்கும்; இது விவசாய வானிலை ஆலோசனையும் தரும்.',
+       'आधिकारिक पूर्वानुमान mausam.imd.gov.in या IMD मेघदूत ऐप पर देखें, जो खेती के लिए मौसम सलाह भी देता है।'] },
+ { id: 'a4', k: ['fertilizer', 'fertiliser', 'urea', 'खाद', 'उर्वरक', 'உரம்'],
+   n: ['Fertilizer', 'உரம்', 'खाद-उर्वरक'],
+   r: ['Test your soil and get a Soil Health Card (soilhealth.dac.gov.in) to use the right fertilizer dose. Buy from licensed dealers and take a bill.',
+       'மண் பரிசோதனை செய்து மண் வள அட்டை (soilhealth.dac.gov.in) பெற்று சரியான அளவு உரம் இடவும். உரிமம் பெற்ற கடைகளில் வாங்கி ரசீது பெறவும்.',
+       'मिट्टी की जांच कराकर सॉइल हेल्थ कार्ड (soilhealth.dac.gov.in) लें और सही मात्रा में खाद डालें। लाइसेंसी दुकान से खरीदें और बिल लें।'] },
+ { id: 'a3', k: ['kisan', 'farmer', 'किसान', 'விவசாயி', 'கிசான்'],
+   n: ['Farmer schemes', 'விவசாய திட்டங்கள்', 'किसान योजनाएं'],
+   r: ['PM-KISAN gives eligible farmer families ₹6,000 a year in three instalments. Register at pmkisan.gov.in or a Common Service Centre. Crop insurance: PM Fasal Bima Yojana.',
+       'PM-KISAN தகுதியுள்ள விவசாய குடும்பங்களுக்கு ஆண்டுக்கு ₹6,000 மூன்று தவணைகளில் தருகிறது. pmkisan.gov.in அல்லது பொது சேவை மையத்தில் பதிவு செய்யவும். பயிர் காப்பீடு: PM பசல் பீமா யோஜனா.',
+       'PM-KISAN पात्र किसान परिवारों को साल में ₹6,000 तीन किस्तों में देती है। pmkisan.gov.in या कॉमन सर्विस सेंटर पर पंजीकरण करें। फसल बीमा: PM फसल बीमा योजना।'] },
+ { id: 'a2', k: ['crop', 'farming', 'फसल', 'खेती', 'பயிர்', 'விவசாயம்'],
+   n: ['Crop guidance', 'பயிர் வழிகாட்டல்', 'फसल मार्गदर्शन'],
+   r: ['For crop advice call the Kisan Call Centre on 1800-180-1551 (toll free) or visit your nearest Krishi Vigyan Kendra.',
+       'பயிர் ஆலோசனைக்கு கிசான் அழைப்பு மையம் 1800-180-1551 (கட்டணமில்லா) அழைக்கவும் அல்லது அருகிலுள்ள வேளாண் அறிவியல் மையம் செல்லவும்.',
+       'फसल सलाह के लिए किसान कॉल सेंटर 1800-180-1551 (टोल फ्री) पर कॉल करें या नज़दीकी कृषि विज्ञान केंद्र जाएं।'] },
+ { id: 'g4', k: ['scheme', 'apply', 'application', 'योजना', 'आवेदन', 'திட்டம்', 'விண்ணப்'],
+   n: ['Schemes & online apply', 'திட்டங்கள் & விண்ணப்பம்', 'योजनाएं व ऑनलाइन आवेदन'],
+   r: ['Find central government schemes you may qualify for at myscheme.gov.in. For help applying, visit your nearest Common Service Centre.',
+       'நீங்கள் தகுதி பெறும் மத்திய அரசு திட்டங்களை myscheme.gov.in இல் காணலாம். விண்ணப்பிக்க அருகிலுள்ள பொது சேவை மையத்தை அணுகவும்.',
+       'आप किन केंद्र सरकार की योजनाओं के पात्र हैं, यह myscheme.gov.in पर देखें। आवेदन में मदद के लिए नज़दीकी कॉमन सर्विस सेंटर जाएं।'] }
+];
+
+/* ---------- Extended topics: every service area now has its full topic list ---------- */
+Object.assign(U, {
+  how: ['How it works', 'எப்படி செயல்படுகிறது', 'यह कैसे काम करता है'],
+  s1: ['1. Tap the microphone', '1. மைக்கை தொடுங்கள்', '1. माइक दबाएं'],
+  s2: ['2. Ask your question', '2. கேள்வி கேளுங்கள்', '2. अपना सवाल पूछें'],
+  s3: ['3. Listen to the answer', '3. பதிலை கேளுங்கள்', '3. जवाब सुनें'],
+  fs: ['Text size', 'எழுத்து அளவு', 'अक्षर आकार']
+});
+const G = id => I.find(x => x.id === id);
+G('e2').k = ['outage', 'power cut', 'कटौती', 'மின்தடை']; G('e2').n = ['Power outage', 'மின்தடை', 'बिजली कटौती'];
+G('h2').k = ['hospital', 'अस्पताल', 'மருத்துவமனை']; G('h2').n = ['Hospital guidance', 'மருத்துவமனை வழிகாட்டல்', 'अस्पताल मार्गदर्शन'];
+G('h2').r = ['Go to the nearest government hospital or primary health centre; many services cost little or nothing. Carry your Aadhaar and any earlier medical papers.',
+  'அருகிலுள்ள அரசு மருத்துவமனை அல்லது ஆரம்ப சுகாதார நிலையத்திற்கு செல்லவும்; பல சேவைகள் இலவசம் அல்லது குறைந்த கட்டணம். ஆதார், பழைய மருத்துவ ஆவணங்களை கொண்டு செல்லவும்.',
+  'नज़दीकी सरकारी अस्पताल या प्राथमिक स्वास्थ्य केंद्र जाएं; कई सेवाएं मुफ़्त या कम खर्च में मिलती हैं। आधार और पुराने मेडिकल कागज़ साथ ले जाएं।'];
+G('g4').k = ['scheme', 'योजना', 'திட்டம்']; G('g4').n = ['Government schemes', 'அரசு திட்டங்கள்', 'सरकारी योजनाएं'];
+I.unshift(
+ { id: 'e3', k: ['complaint', 'शिकायत', 'புகார்'], n: ['Complaints', 'புகார்கள்', 'शिकायतें'],
+   r: ['To file an electricity complaint, use your electricity board’s official website, app or the helpline on your bill. Note your consumer number and the time of the problem, and keep the complaint number.',
+       'மின் புகார் பதிவு செய்ய உங்கள் மின்வாரியத்தின் அதிகாரப்பூர்வ இணையதளம், செயலி அல்லது ரசீதில் உள்ள உதவி எண்ணை பயன்படுத்தவும். மின் இணைப்பு எண், பிரச்சனை நேரத்தை குறித்து, புகார் எண்ணை வைத்திருக்கவும்.',
+       'बिजली की शिकायत के लिए अपने बिजली बोर्ड की आधिकारिक वेबसाइट, ऐप या बिल पर दिए हेल्पलाइन का उपयोग करें। उपभोक्ता नंबर और समस्या का समय नोट करें और शिकायत नंबर संभालकर रखें।'] },
+ { id: 'e4', k: ['electricity board', 'eb office', 'बिजली बोर्ड', 'மின்வாரியம்'], n: ['Board contact', 'மின்வாரிய தொடர்பு', 'बोर्ड संपर्क'],
+   r: ['Every state has its own electricity board. Its helpline and office address are on your bill and on its official website. If life is in danger, call 112.',
+       'ஒவ்வொரு மாநிலத்திற்கும் தனி மின்வாரியம் உள்ளது. உதவி எண், அலுவலக முகவரி ரசீதிலும் அதிகாரப்பூர்வ இணையதளத்திலும் இருக்கும். உயிருக்கு ஆபத்து என்றால் 112 ஐ அழைக்கவும்.',
+       'हर राज्य का अपना बिजली बोर्ड होता है। उसका हेल्पलाइन और कार्यालय पता बिल और आधिकारिक वेबसाइट पर मिलेगा। जान को खतरा हो तो 112 पर कॉल करें।'] },
+ { id: 'h4', k: ['emergency', 'ambulance', 'आपात', 'इमरजेंसी', 'ஆம்புலன்ஸ்', 'அவசர'], n: ['Emergency', 'அவசரம்', 'आपातकाल'],
+   r: ['Emergency: call 112, or 108 for an ambulance (most states). Stay calm, give your location, and stay on the line until told otherwise.',
+       'அவசரம்: 112 ஐ அழைக்கவும்; ஆம்புலன்சுக்கு 108 (பெரும்பாலான மாநிலங்களில்). அமைதியாக இடத்தை கூறி, சொல்லும் வரை அழைப்பை துண்டிக்க வேண்டாம்.',
+       'आपातकाल: 112 पर कॉल करें, एम्बुलेंस के लिए 108 (अधिकांश राज्यों में)। शांत रहें, लोकेशन बताएं और कहे जाने तक कॉल न काटें।'] }
+);
+I.push({ id: 'g5', k: ['apply', 'application', 'online', 'आवेदन', 'ऑनलाइन', 'விண்ணப்', 'ஆன்லைன்'], n: ['Apply online', 'ஆன்லைன் விண்ணப்பம்', 'ऑनलाइन आवेदन'],
+   r: ['Many services can be applied for online. Use the department’s official .gov.in portal, or ask a Common Service Centre for help. Keep your Aadhaar and its linked mobile number ready.',
+       'பல சேவைகளுக்கு ஆன்லைனில் விண்ணப்பிக்கலாம். துறையின் அதிகாரப்பூர்வ .gov.in தளத்தை பயன்படுத்தவும் அல்லது பொது சேவை மையத்தில் உதவி பெறவும். ஆதார், அதனுடன் இணைந்த மொபைல் எண்ணை தயாராக வைக்கவும்.',
+       'कई सेवाओं के लिए ऑनलाइन आवेदन हो सकता है। विभाग का आधिकारिक .gov.in पोर्टल इस्तेमाल करें या कॉमन सर्विस सेंटर से मदद लें। आधार और उससे जुड़ा मोबाइल नंबर तैयार रखें।'] });
+CATS[0][1] = ['e1', 'e2', 'e3', 'e4']; CATS[1][1] = ['h1', 'h2', 'h4', 'h3']; CATS[2][1] = ['g1', 'g2', 'g3', 'g4', 'g5'];
+
+Object.assign(U, {
+  skip: ['Skip to content', 'உள்ளடக்கத்திற்கு செல்', 'सामग्री पर जाएं'],
+  browse: ['Browse services', 'சேவைகளை காண்க', 'सेवाएं देखें'],
+  st1: ['3 languages', '3 மொழிகள்', '3 भाषाएं'], st2: ['4 service areas', '4 சேவை பிரிவுகள்', '4 सेवा क्षेत्र'],
+  st3: ['Official sources only', 'அதிகாரப்பூர்வ ஆதாரங்கள் மட்டும்', 'केवल आधिकारिक स्रोत'],
+  src: ['Official websites', 'அதிகாரப்பூர்வ இணையதளங்கள்', 'आधिकारिक वेबसाइट'],
+  f1: ['Voice first', 'குரல் முதன்மை', 'आवाज़ पहले'], f1d: ['Speak instead of typing, and hear answers read aloud.', 'எழுதுவதற்கு பதிலாக பேசுங்கள்; பதில்களை கேளுங்கள்.', 'लिखने की जगह बोलें और जवाब सुनें।'],
+  f2: ['Three languages', 'மூன்று மொழிகள்', 'तीन भाषाएं'], f2d: ['English, Tamil and Hindi for both speaking and listening.', 'பேசவும் கேட்கவும் ஆங்கிலம், தமிழ், இந்தி.', 'बोलने और सुनने दोनों के लिए अंग्रेज़ी, तमिल, हिन्दी।'],
+  f3: ['Official sources', 'அதிகாரப்பூர்வ ஆதாரங்கள்', 'आधिकारिक स्रोत'], f3d: ['Answers point only to government websites and national helplines.', 'பதில்கள் அரசு இணையதளங்கள், தேசிய உதவி எண்களை மட்டும் குறிப்பிடும்.', 'जवाब केवल सरकारी वेबसाइट और राष्ट्रीय हेल्पलाइन बताते हैं।']
+});
+const LINES = [['112', ['All emergencies', 'அனைத்து அவசரங்கள்', 'सभी आपातकाल']], ['108', ['Ambulance (most states)', 'ஆம்புலன்ஸ்', 'एम्बुलेंस (अधिकांश राज्य)']],
+  ['1947', ['Aadhaar (UIDAI)', 'ஆதார் (UIDAI)', 'आधार (UIDAI)']], ['1950', ['Voter helpline', 'வாக்காளர் உதவி', 'मतदाता हेल्पलाइन']],
+  ['14555', ['Ayushman Bharat', 'ஆயுஷ்மான் பாரத்', 'आयुष्मान भारत']], ['18001801551', ['Kisan Call Centre', 'கிசான் அழைப்பு மையம்', 'किसान कॉल सेंटर']]];
+
+const t = k => U[k][li].replace(/^[^\p{L}\p{N}]+/u, '');
+function status(msg, err) { $('status').textContent = msg || ''; $('status').className = err ? 'err' : ''; }
+
+/* ---------- UI ---------- */
+function show(p) {
+  document.querySelectorAll('.page').forEach(e => e.classList.toggle('on', e.id === p));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+  location.hash = p; stopAll(); window.scrollTo(0, 0);
+}
+function labels() {
+  document.documentElement.lang = LOC[li].slice(0, 2);
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  $('txt').placeholder = t('ph');
+  const cards = CATS.map(([c, ids]) => `<div><div class="scene">${SCENE[c]}</div><h3>${t(c)}</h3><div class="chips">${
+    ids.map(id => `<button data-ask="${id}">${I.find(x => x.id === id).n[li]}</button>`).join('')}</div></div>`).join('');
+  $('svc').innerHTML = cards; $('homeCards').innerHTML = cards;
+  $('how').innerHTML = ['s1','s2','s3'].map((k, i) => `<div><div class="ic">${HOWI[i]}</div><h3>${t(k)}</h3></div>`).join('');
+  $('feat').innerHTML = ['f1','f2','f3'].map(k => `<div><h3>${t(k)}</h3><p>${t(k + 'd')}</p></div>`).join('');
+  $('srcs').innerHTML = SRC.map(d => `<a href="https://${d}" target="_blank" rel="noopener">${d}</a>`).join('');
+  $('art').innerHTML = PHONE; $('art2').innerHTML = PHONE;
+  $('langname').textContent = $('lang').selectedOptions[0].text;
+  $('sugg').innerHTML = ['e2', 'h4', 'g1', 'a3'].map(id => `<button data-ask="${id}" class="chip">${I.find(x => x.id === id).n[li]}</button>`).join(' ');
+  $('lines').innerHTML = LINES.map(([n, d]) => `<a class="line" href="tel:${n}"><b>${n.length > 6 ? '1800-180-1551' : n}</b><span>${d[li]}</span></a>`).join('');
+}
+function add(role, text) {
+  const d = document.createElement('div'); d.className = 'm ' + (role === 'u' ? 'u' : 'a');
+  if (role === 'u') d.textContent = text;
+  else text.split(/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.gov\.in)/).forEach((p, i) => {
+    if (i % 2) { const a = document.createElement('a'); a.href = 'https://' + p; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p; d.appendChild(a); }
+    else d.appendChild(document.createTextNode(p));
+  });
+  const s = document.createElement('small'); s.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  d.appendChild(s); $('chat').appendChild(d); $('chat').scrollTop = 1e6; return d;
+}
+function reset() { $('chat').innerHTML = ''; last = ''; add('a', t('hello')); }
+
+/* ---------- Brain ---------- */
+function match(q) { q = q.toLowerCase(); return I.find(i => i.k.some(w => q.includes(w))); }
+function reply(hit) {
+  const typing = document.createElement('div'); typing.className = 'm a dots'; typing.innerHTML = '<span></span><span></span><span></span>';
+  $('chat').appendChild(typing); $('chat').scrollTop = 1e6;
+  setTimeout(() => { typing.remove(); last = hit ? hit.r[li] : t('fb'); add('a', last); speak(last); }, 600);
+}
+function ask(text) { text = text.trim(); if (!text) return; add('u', text); $('txt').value = ''; reply(match(text)); }
+function askId(id) { if (!$('assist').classList.contains('on')) show('assist'); const h = I.find(i => i.id === id); add('u', h.n[li]); reply(h); }
+
+/* ---------- Speech output ---------- */
+function speak(text) {
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = LOC[li]; u.rate = 0.9;
+  const v = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').toLowerCase().startsWith(LOC[li].slice(0, 2)));
+  if (v) u.voice = v; else if (speechSynthesis.getVoices().length) status(t('novoice'), true);
+  speechSynthesis.speak(u);
+}
+function stopAll() { if ('speechSynthesis' in window) speechSynthesis.cancel(); if (listening && rec) rec.stop(); }
+
+/* ---------- Speech input ---------- */
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return status(t('nosr'), true);
+  if (!window.isSecureContext) return status(t('insecure'), true);
+  if (listening) return rec.stop();
+  speechSynthesis.cancel();
+  rec = new SR(); rec.lang = LOC[li]; rec.interimResults = true; rec.maxAlternatives = 1;
+  let finalText = '';
+  rec.onstart = () => { listening = true; $('mic').classList.add('live'); $('mic').setAttribute('aria-pressed', 'true'); status(t('listening')); };
+  rec.onresult = e => {
+    let s = ''; for (const r of e.results) { s += r[0].transcript; if (r.isFinal) finalText = s; }
+    $('txt').value = s;
+  };
+  rec.onerror = e => {
+    const m = { 'not-allowed': 'denied', 'service-not-allowed': 'denied', 'no-speech': 'nospeech', 'audio-capture': 'nomic', 'network': 'net' }[e.error];
+    status(m ? t(m) : 'Voice error: ' + e.error, true); finalText = '';
+  };
+  rec.onend = () => {
+    listening = false; $('mic').classList.remove('live'); $('mic').setAttribute('aria-pressed', 'false');
+    if (finalText) { status(''); ask(finalText); }
+  };
+  try { rec.start(); } catch (err) { status('Voice error: ' + err.message, true); }
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) show(b.dataset.p);
+  if (b.dataset.go) show(b.dataset.go);
+  if (b.dataset.ask) askId(b.dataset.ask);
+});
+let fsi = +(localStorage.vmFs || 0);
+const FS = [1, 1.2, 1.4];
+function applyFs() { document.documentElement.style.setProperty('--fs', FS[fsi]); localStorage.vmFs = fsi; }
+$('fsb').onclick = () => { fsi = (fsi + 1) % FS.length; applyFs(); };
+applyFs();
+$('send').onclick = () => ask($('txt').value);
+$('txt').onkeydown = e => { if (e.key === 'Enter') ask($('txt').value); };
+$('mic').onclick = toggleMic;
+$('repeat').onclick = () => last && speak(last);
+$('stop').onclick = stopAll;
+$('clear').onclick = () => { stopAll(); status(''); reset(); };
+$('lang').onchange = e => { li = +e.target.value; localStorage.vmLang = li; stopAll(); status(''); labels(); reset(); };
+$('theme').onclick = () => {
+  const d = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = d; localStorage.vmTheme = d;
+};
+document.documentElement.dataset.theme = localStorage.vmTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+$('lang').value = li; labels(); reset();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+show(['home', 'assist', 'services', 'about', 'contact'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+</script>
+</body>
+</html>
