@@ -1,0 +1,7 @@
+services:
+  voicemate:
+    build: .
+    container_name: voicemate-india
+    ports:
+      - "3000:80"
+    restart: unless-stopped
