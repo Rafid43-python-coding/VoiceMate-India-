@@ -101,11 +101,19 @@ docker compose down
 VoiceMate India currently uses browser-native Web Speech APIs.
 
 - No external AI API keys are required in the current prototype.
+# VoiceMate-India-
+
+Environment Variables and API Keys
+
+VoiceMate India currently uses browser-native Web Speech APIs for speech recognition and text-to-speech.
+
+- No external AI API keys are required.
 - No ".env" configuration is required.
 - No paid API subscription is required.
 
 The application runs using HTML, CSS, JavaScript, Docker and Nginx.
 
+<<<<<<< HEAD
 Future versions may integrate external AI services.
 
 10. Docker Configuration
@@ -165,3 +173,6 @@ LinkedIn: https://www.linkedin.com/in/rafid43
 
 VoiceMate India – Making digital interactions easier through voice.
 
+=======
+Future Integration: External AI services may be integrated in future versions.
+>>>>>>> fce50ae323d9a3865d974830fcfdb5c01cdac2f6
